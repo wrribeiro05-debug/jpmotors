@@ -804,7 +804,7 @@ function list(){
 function isNovo(c){return (Date.now()-new Date(c.d+"T12:00:00-03:00").getTime())<=7*864e5}
 function card(c,idx,from){
   var th=c.ph
-    ?'<button class="th" type="button" data-open="'+c.i+'" aria-label="Ver as '+c.ph.length+' fotos: '+esc(c.n)+'"><img src="'+(c.tb||c.ph[0])+'" alt="'+esc(c.n)+'" decoding="async" loading="lazy"><span class="ph-n">'+icon("cam")+c.ph.length+'</span></button>'
+    ?'<a class="th" href="'+(PROD?"/carros/"+c.sl+"/":"#carro-"+c.sl)+'" aria-label="Ver a página: '+esc(c.n)+'"><img src="'+(c.tb||c.ph[0])+'" alt="'+esc(c.n)+'" decoding="async" loading="lazy"><span class="ph-n">'+icon("cam")+c.ph.length+'</span></a>'
     :'<div class="th nophoto" style="--c:'+c.c+'">'+icon(c.t==="moto"?"moto":"car")+'<span>Fotos em breve</span></div>';
   var tags=[c.f,c.g,c.cor].filter(Boolean).map(function(t){return '<li>'+esc(t)+'</li>'}).join("");
   var cls="card"+(idx>=from?" rise":"");
@@ -1031,7 +1031,7 @@ lb.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-tx
   $(".fan-arr.p",box).addEventListener("click",function(){go(cur-1)});
   $(".fan-arr.n",box).addEventListener("click",function(){go(cur+1)});
   cards.forEach(function(el,i){
-    el.addEventListener("click",function(){if(i===cur)openLb(feat[i].i,0,el);else go(i)});
+    el.addEventListener("click",function(){if(i===cur)location.href=(PROD?"/carros/"+feat[i].sl+"/":"#carro-"+feat[i].sl);else go(i)});
   });
   st.addEventListener("keydown",function(e){
     if(e.key==="ArrowLeft"){go(cur-1);e.preventDefault()}
